@@ -27,7 +27,6 @@ export default function Categories() {
             const data = await response.json();
 
             console.log(data);
-
             setCategories(data);
 
         } catch (error) {
@@ -37,30 +36,68 @@ export default function Categories() {
 
     return (
         <>
-            <h1>Categorias</h1>
-            <p>Total de categorias: {categories.length}</p>
-            <table className="w-full text-left border-collapse border border-slate-500 mt-4 bg-[#1e293b] text-white rounded-lg overflow-hidden shadow-lg">
-    <thead>
-        <tr>
-            <th>Nome</th>
-            <th>Tipo</th>
-            <th>Data de criação</th>
-        </tr>
-    </thead>
-    <tbody>
-        {categories.map((category) => (
-            <tr key={category.id}>
-                <td>{category.name}</td>
-                <td>
-                    <span className="px-3 py-1 rounded-full text-sm font-medium"{category.type === 'INCOME' ? 'bg-green-500 text-white' : 'bg-red-500 text-white'}>
-                        {category.type === 'INCOME' ? 'Receita' : 'Despesa'}
-                    </span>
-                </td>
-                <td>{new Date(category.createdAt).toLocaleDateString("pt-BR")}</td>
-            </tr>
-        ))}
-    </tbody>
-</table>
+            {/* Cabeçalho da página */}
+            <div className="mb-6">
+                <h1 className="text-3xl font-bold text-white mb-2">
+                    Categorias
+                </h1>
+
+                <p className="text-slate-400 text-sm">
+                    Gerencie suas categorias financeiras.
+                </p>
+            </div>
+
+            {/* Tabela de categorias */}
+            <div className="bg-[#1e293b] rounded-xl border border-slate-700 overflow-hidden shadow-lg">
+
+                <table className="w-full text-left">
+
+                    <thead className="bg-slate-700/50 text-slate-300">
+                        <tr>
+                            <th className="p-4">Nome</th>
+                            <th className="p-4">Tipo</th>
+                            <th className="p-4">Data de criação</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {categories.map((category) => (
+                            <tr
+                                key={category.id}
+                                className="border-b border-slate-700 hover:bg-slate-700/50 transition-colors"
+                            >
+                                <td className="p-4 font-medium">
+                                    {category.name}
+                                </td>
+
+                                <td className="p-4">
+                                    <span className={
+                                        "px-3 py-1 rounded-full text-sm font-medium " +
+                                        (category.type === "INCOME"
+                                            ? "bg-emerald-500/10 text-emerald-400"
+                                            : "bg-rose-500/10 text-rose-400")
+                                    }>
+                                        {category.type === "INCOME"
+                                            ? "Receita"
+                                            : "Despesa"}
+                                    </span>
+                                </td>
+
+                                <td className="p-4 text-slate-400">
+                                    {new Date(category.createdAt)
+                                        .toLocaleDateString("pt-BR")}
+                                </td>
+                            </tr>
+                        ))}
+                    </tbody>
+
+                </table>
+            </div>
+
+            {/* Quantidade de categorias */}
+            <p className="mt-4 text-sm text-slate-400">
+                Total de categorias: {categories.length}
+            </p>
         </>
     );
 }
