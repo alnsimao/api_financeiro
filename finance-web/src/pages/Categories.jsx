@@ -5,6 +5,9 @@ export default function Categories() {
     const [categories, setCategories] = useState([]);
     const token = localStorage.getItem("token");
 
+    const [selectedCategory, setSelectedCategory] = useState(null);
+
+
     useEffect(() => {
         fetchCategories();
     }, []);
@@ -58,6 +61,14 @@ export default function Categories() {
                             <th className="p-4">Tipo</th>
                             <th className="p-4">Data de criação</th>
                         </tr>
+                        <td className="p-4 text-slate-400" colSpan="3">
+                            <button
+                                onClick={() => setSelectedCategory(null)}
+                                className="bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded-md transition-colors"
+                            >
+                                Editar categorias
+                            </button>
+                            </td>
                     </thead>
 
                     <tbody>
@@ -93,6 +104,20 @@ export default function Categories() {
 
                 </table>
             </div>
+            {selectedCategory && (
+                <div className="mt-6 p-4 bg-[#1e293b] rounded-xl border border-slate-700 shadow-lg">
+                    <h2 className="text-xl font-bold text-white mb-4">
+                        Editar Categoria
+                        </h2>
+                        <p>{selectedCategory.name}</p>
+                    <p>{selectedCategory.type}</p>
+
+                    <button onClick={()=> setSelectedCategory(null)}>
+                        Fechar
+                    </button>
+                </div>
+            )}
+
 
             {/* Quantidade de categorias */}
             <p className="mt-4 text-sm text-slate-400">
