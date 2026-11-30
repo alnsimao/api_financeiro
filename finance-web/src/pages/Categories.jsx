@@ -60,15 +60,8 @@ export default function Categories() {
                             <th className="p-4">Nome</th>
                             <th className="p-4">Tipo</th>
                             <th className="p-4">Data de criação</th>
+                            <th className="p-4">Ações</th>
                         </tr>
-                        <td className="p-4 text-slate-400" colSpan="3">
-                            <button
-                                onClick={() => setSelectedCategory(null)}
-                                className="bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded-md transition-colors"
-                            >
-                                Editar categorias
-                            </button>
-                            </td>
                     </thead>
 
                     <tbody>
@@ -97,6 +90,14 @@ export default function Categories() {
                                 <td className="p-4 text-slate-400">
                                     {new Date(category.createdAt)
                                         .toLocaleDateString("pt-BR")}
+                                </td>
+                                <td className="p-4">
+                                    <button
+                                        onClick={() => setSelectedCategory(category)}
+                                        className="px-4 py-2 bg-slate-700/50 text-slate-300 rounded-lg hover:bg-slate-700 transition-colors"
+                                    >
+                                        Editar
+                                    </button>
                                 </td>
                             </tr>
                         ))}
