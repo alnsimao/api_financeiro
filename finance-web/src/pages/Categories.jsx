@@ -114,12 +114,21 @@ export default function Categories() {
                 </table>
             </div>
             {isCreatedModal && (
+                <div className= "fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
+                    
                 <div className="mt-6 p-4 bg-[#1e293b] rounded-xl border border-slate-700 shadow-lg">
                     <h2 className="text-xl font-bold text-white mb-4">
                         Criar Categoria
                     </h2>
-                    <p>Formulário de criação de categoria aqui.</p>
+                    <button onClick={()=> setIsCreatedModal(false)}
+                            className="px-4 py-2 bg-slate-700/50
+                            text-white rounded-lg hover:bg-slate-700 ">
+                            
+                    </button>
+
                 </div>
+                </div>
+                
             )}
             {selectedCategory && (
                 <div className="mt-6 p-4 bg-[#1e293b] rounded-xl border border-slate-700 shadow-lg">
