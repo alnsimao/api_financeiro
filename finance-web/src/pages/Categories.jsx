@@ -6,6 +6,7 @@ export default function Categories() {
     const token = localStorage.getItem("token");
 
     const [selectedCategory, setSelectedCategory] = useState(null);
+    const [isCreatedModal,setIsCreatedModal] = useState(false);
 
 
     useEffect(() => {
@@ -40,14 +41,21 @@ export default function Categories() {
     return (
         <>
             {/* Cabeçalho da página */}
-            <div className="mb-6">
+        <div className=" flex justify-between items-center mb-6">
+            <div>
                 <h1 className="text-3xl font-bold text-white mb-2">
                     Categorias
                 </h1>
-
                 <p className="text-slate-400 text-sm">
                     Gerencie suas categorias financeiras.
                 </p>
+               </div> 
+
+                <button onClick={()=> setIsCreatedModal(true)} className="bg-emerald-500 hover:bg-emerald-600 text-slate-900 px-4 py-2 rounded-lg">
+                    Criar Categoria
+                </button>
+
+                
             </div>
 
             {/* Tabela de categorias */}
@@ -105,6 +113,14 @@ export default function Categories() {
 
                 </table>
             </div>
+            {isCreatedModal && (
+                <div className="mt-6 p-4 bg-[#1e293b] rounded-xl border border-slate-700 shadow-lg">
+                    <h2 className="text-xl font-bold text-white mb-4">
+                        Criar Categoria
+                    </h2>
+                    <p>Formulário de criação de categoria aqui.</p>
+                </div>
+            )}
             {selectedCategory && (
                 <div className="mt-6 p-4 bg-[#1e293b] rounded-xl border border-slate-700 shadow-lg">
                     <h2 className="text-xl font-bold text-white mb-4">
