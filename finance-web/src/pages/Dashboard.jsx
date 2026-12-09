@@ -42,7 +42,7 @@ function Dashboard() {
         {/* 4. ESPAÇO PARA O PRÓXIMO CONTEÚDO */}
         <div className="bg-[#1e293b] p-8 rounded-2xl border border-slate-800 min-h-[300px] flex flex-col items-center justify-center text-center">
           <p className="text-slate-400 mb-4">Nenhuma atividade recente registrada.</p>
-          <Link to="/categorias" className="bg-emerald-500 hover:bg-emerald-600 text-slate-900 px-6 py-2.5 rounded-lg font-bold transition-all">
+          <Link to="/dashboard/categories" className="bg-emerald-500 hover:bg-emerald-600 text-slate-900 px-6 py-2.5 rounded-lg font-bold transition-all">
             Gerenciar Categorias
           </Link>
         </div>
