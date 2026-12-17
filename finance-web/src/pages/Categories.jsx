@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import Modal from "../components/Modal.jsx";    
 
 export default function Categories() {
 
@@ -106,6 +107,14 @@ export default function Categories() {
                                     >
                                         Editar
                                     </button>
+                                    {isCreatedModal && (
+                                        <Modal
+                                            title="Criar Categoria"
+                                            onClose={() => setIsCreatedModal(false)}
+                                        >
+                                            <p>Criar nova categoria</p>
+                                        </Modal>
+                                    )}
                                 </td>
                             </tr>
                         ))}
@@ -113,35 +122,14 @@ export default function Categories() {
 
                 </table>
             </div>
-            {isCreatedModal && (
-                <div className= "fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
-                    
-                <div className="mt-6 p-4 bg-[#1e293b] rounded-xl border border-slate-700 shadow-lg">
-                    <h2 className="text-xl font-bold text-white mb-4">
-                        Criar Categoria
-                    </h2>
-                    <button onClick={()=> setIsCreatedModal(false)}
-                            className="px-4 py-2 bg-slate-700/50
-                            text-white rounded-lg hover:bg-slate-700 ">
-                            
-                    </button>
-
-                </div>
-                </div>
-                
-            )}
             {selectedCategory && (
-                <div className="mt-6 p-4 bg-[#1e293b] rounded-xl border border-slate-700 shadow-lg">
-                    <h2 className="text-xl font-bold text-white mb-4">
-                        Editar Categoria
-                        </h2>
-                        <p>{selectedCategory.name}</p>
+                <Modal
+                    title="Editar Categoria"
+                    onClose={() => setSelectedCategory(null)}
+                >
+                    <p>{selectedCategory.name}</p>
                     <p>{selectedCategory.type}</p>
-
-                    <button onClick={()=> setSelectedCategory(null)}>
-                        Fechar
-                    </button>
-                </div>
+                </Modal>
             )}
 
 
