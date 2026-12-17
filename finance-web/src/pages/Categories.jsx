@@ -107,7 +107,12 @@ export default function Categories() {
                                     >
                                         Editar
                                     </button>
-                                    {isCreatedModal && (
+                                    
+                                </td>
+                            </tr>
+                        ))}
+                    </tbody>
+                    {isCreatedModal && (
                                         <Modal
                                             title="Criar Categoria"
                                             onClose={() => setIsCreatedModal(false)}
@@ -115,10 +120,6 @@ export default function Categories() {
                                             <p>Criar nova categoria</p>
                                         </Modal>
                                     )}
-                                </td>
-                            </tr>
-                        ))}
-                    </tbody>
 
                 </table>
             </div>
