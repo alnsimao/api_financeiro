@@ -112,7 +112,13 @@ export default function Categories() {
                             </tr>
                         ))}
                     </tbody>
-                    {isCreatedModal && (
+                </table>
+            </div>
+            {/* Quantidade de categorias */}
+            <p className="mt-4 text-sm text-slate-400">
+                Total de categorias: {categories.length}
+            </p>
+            {isCreatedModal && (
                                         <Modal
                                             title="Criar Categoria"
                                             onClose={() => setIsCreatedModal(false)}
@@ -120,9 +126,6 @@ export default function Categories() {
                                             <p>Criar nova categoria</p>
                                         </Modal>
                                     )}
-
-                </table>
-            </div>
             {selectedCategory && (
                 <Modal
                     title="Editar Categoria"
@@ -134,10 +137,7 @@ export default function Categories() {
             )}
 
 
-            {/* Quantidade de categorias */}
-            <p className="mt-4 text-sm text-slate-400">
-                Total de categorias: {categories.length}
-            </p>
+            
         </>
     );
 }
